@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Giới hạn dung lượng & loại file để tránh phát sinh phí ngoài ý muốn trên
+// Firebase Spark (free) plan. Không cho phép ghi đè/xoá file đã upload.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /wishes/{room}/{fileName} {
+      allow read: if true;
+      allow create: if
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('audio/.*');
+      allow update, delete: if false;
+    }
+
+    match /candle-photos/{room}/{fileName} {
+      allow read: if true;
+      allow create: if
+        request.resource.size < 3 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+      allow update, delete: if false;
+    }
+  }
+}
