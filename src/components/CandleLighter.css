@@ -1,0 +1,108 @@
+.candle-lighter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.candle-lighter__hint {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  max-width: 320px;
+}
+
+.candle-lighter__status {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.candle-lighter__btn {
+  border: none;
+  background: var(--room-accent, var(--gold));
+  color: #fff;
+  font-family: var(--font-heading);
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease;
+}
+
+.candle-lighter__btn:hover {
+  transform: translateY(-2px);
+}
+
+.candle-lighter__skip {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  padding: 0.25rem;
+}
+
+.candle-lighter__intro,
+.candle-lighter__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.candle-lighter__stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1c1c1c;
+  box-shadow: var(--shadow-soft);
+}
+
+.candle-lighter__video,
+.candle-lighter__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.candle-lighter__video {
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.candle-lighter__canvas {
+  z-index: 1;
+}
+
+.candle-lighter__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  animation: pop-in 0.4s ease;
+}
+
+.candle-lighter__success-icon {
+  font-size: 2.5rem;
+}
+
+.candle-lighter__success p {
+  font-family: var(--font-heading);
+  color: var(--room-accent, var(--gold));
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

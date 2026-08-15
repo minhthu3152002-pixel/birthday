@@ -1,0 +1,219 @@
+.wish-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(40, 30, 25, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  padding: 0;
+}
+
+.wish-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: 24px 24px 0 0;
+  padding: 1.75rem 1.5rem 2rem;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+  animation: slide-up 0.3s ease;
+}
+
+@media (min-width: 560px) {
+  .wish-modal__backdrop {
+    align-items: center;
+  }
+  .wish-modal {
+    border-radius: 24px;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.wish-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.wish-modal__steps {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.wish-modal__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.wish-modal__dot.is-active {
+  background: var(--room-accent, var(--gold));
+}
+
+.wish-modal__form,
+.wish-modal__section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.wish-modal h3 {
+  font-size: 1.2rem;
+  color: var(--wood-dark);
+}
+
+.wish-modal__form input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: #fff;
+}
+
+.wish-modal__form input:focus {
+  outline: 2px solid var(--room-accent, var(--gold));
+}
+
+.wish-modal__btn {
+  border: none;
+  background: var(--room-accent, var(--gold));
+  color: #fff;
+  font-family: var(--font-heading);
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.wish-modal__btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.wish-modal__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wish-modal__btn--ghost {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--ink);
+}
+
+.wish-modal__btn--record {
+  background: #e15b5b;
+}
+
+.wish-modal__hint {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.wish-modal__row {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.wish-modal__row .wish-modal__btn {
+  width: auto;
+  flex: 1;
+}
+
+.wish-modal__recording {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.wish-modal__rec-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e15b5b;
+  animation: rec-pulse 1s ease-in-out infinite;
+}
+
+@keyframes rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+.wish-modal__stopped {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.wish-modal__stopped audio,
+.wish-modal__section audio {
+  width: 100%;
+}
+
+.wish-modal__preview-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.wish-modal__error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  background: rgba(192, 57, 43, 0.08);
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+}
+
+.wish-modal__done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.wish-modal__done-icon {
+  font-size: 2.5rem;
+}
